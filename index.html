@@ -9,8 +9,7 @@
         content="MEDBOU_PS4 is a user-friendly, feature-rich PS4 exploit host for 4.50-5.07 & 6.70 - 14.02." />
     <meta name="author" content="MEDBOU_PS4">
     <meta name="keywords"
-        content="PS4, PlayStation 4, webkit exploit, jailbreak, psfree lapse, cssfontface, MEDBOU_PS4, MEDBOU_PS4, PSFree Enhanced, cssfontface, lapse, netctrl, slopkit, relapse">
-
+        content="PS4, PlayStation 4, webkit exploit, jailbreak, psfree lapse, cssfontface, MEDBOU_PS4, PSFree Enhanced, lapse, netctrl, slopkit, relapse">
 
     <!-- Facebook / Discord / WhatsApp -->
     <meta property="og:type" content="website">
@@ -25,8 +24,8 @@
     <meta name="twitter:description"
         content="MEDBOU_PS4 is a user-friendly, feature-rich PS4 exploit host for 4.50-5.07 & 6.70 - 14.02.">
     <link rel="icon" href="./includes/assets/icons/medbou-ps4.svg" type="image/svg+xml">
-    <link rel="stylesheet" id="main-stylesheet" href="">
-    <link rel="stylesheet" id="color-stylesheet" href="">
+    <link rel="stylesheet" id="main-stylesheet" href="./includes/css/layouts/index.css">
+    <link rel="stylesheet" id="color-stylesheet" href="./includes/css/colors/default.css">
     <script>
         // Prevent "Theme Flash" by applying the href before the body renders
         var savedTheme = localStorage.getItem('theme') || "index";
@@ -44,7 +43,6 @@
             document.dir = "ltr";
 
         // redirect to http request
-        // ضع هنا رابط موقعك (http) بدل YOUR-DOMAIN
         var HOST_HTTP_URL = "http://YOUR-DOMAIN";
         var goToHttps = localStorage.getItem("dontHTTPS") != "1";
         var isThisPS4 = navigator.userAgent.indexOf("PlayStation 4") !== -1;
@@ -65,12 +63,11 @@
     <main class="mainContainer">
         <section id="initial-screen" class="relative flex flex-col items-center justify-center min-h-screen p-6 transition-opacity duration-700
             opacity-100">
-            <!-- Extra-Large Brand Banner -->
-            <div id="brand-banner" class="text-center mb-6 z-10 flex flex-col items-center gap-3">
+            <!-- Fixed Brand Banner -->
+            <div id="brand-banner" style="text-align: center; margin-top: 65px; margin-bottom: 12px; z-index: 10; display: flex; flex-direction: column; align-items: center; gap: 8px;">
                 <img src="./includes/assets/icons/medbou-ps4.svg" alt="MEDBOU_PS4 logo"
-                    class="w-24 h-24 sm:w-32 sm:h-32 drop-shadow-lg">
-                <h1 class="text-5xl sm:text-7xl md:text-8xl font-extrabold tracking-wide text-blue-400 leading-tight drop-shadow-lg"
-                    style="font-size: clamp(3rem, 8vw, 6.5rem);">
+                    style="width: 85px; height: 85px; object-fit: contain;">
+                <h1 style="font-size: 2.2rem; font-weight: 800; letter-spacing: 2px; color: #60a5fa; margin: 0; line-height: 1.2;">
                     MEDBOU_PS4
                 </h1>
             </div>
@@ -133,8 +130,8 @@
                 </div>
             </button>
             <h3 class="text-3xl sm:text-5xl font-extrabold text-white mt-4 text-center"
-                style="font-size: clamp(2rem, 5vw, 3.75rem);" id="click-to-start-text">
-                MEDBOU_PS4
+                style="font-size: clamp(1.5rem, 3vw, 2.5rem);" id="click-to-start-text">
+                Click to Start Jailbreak
             </h3>
             <p class="text-lg sm:text-xl font-semibold text-blue-300 mt-2 text-center" id="flavor-telegram-label">
                 MEDBOU_PS4
@@ -672,7 +669,6 @@
             <div id="chooselang" class="mb-6">
                 <h3 class="text-lg font-semibold mb-2">Language - MEDBOU_PS4</h3>
                 <div class="radio-group space-y-2 flex flex-wrap">
-                    <!-- Language options -->
                     <label class="flex items-center text-white/80">
                         <input type="radio" name="language" value="en" class="ml-2"
                             onchange="saveLanguage(this.value);">
@@ -832,8 +828,6 @@
         window.exploitsetup672_result = 0;
 
         var jailbreakNow = sessionStorage.getItem("jailbreakNow") != null;
-        // Load 6.7x entrypoint if needed conditionally
-        // This MUST run before DOMContentLoaded for the exploit timing to work.
         if (isPS4 && is67x && jailbreakNow) {
             try {
                 var xhr = new XMLHttpRequest();
@@ -843,7 +837,6 @@
                     eval.call(top.window, xhr.responseText);
                 }
             } catch (e) {
-                // Non-breaking. the entrypoint check in badHoistJailbreak() will handle failure
                 console.error("Early entrypoint hook failed: " + e.message);
             }
         }
